@@ -1,0 +1,23 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check, Info } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { Reveal } from "@/components/reveal";
+
+const inclusions = ["Professionally designed website, up to 5 pages","Mobile-responsive design","Contact and enquiry forms","Domain registration and renewal*","3 business email mailboxes","Hosting, SSL and routine maintenance","Basic SEO foundations","Care Essential and basic technical support","Google Business Profile setup assistance where eligible","Basic WhatsApp Business setup assistance"];
+
+export default function PricingPage() {
+  return <><SiteHeader/><main>
+    <section className="hero"><div className="container" style={{maxWidth:900}}><Reveal><div className="eyebrow">Packages & pricing</div><h1 className="display" style={{margin:"22px 0"}}>A simpler way to <span style={{color:"var(--blue)"}}>get started.</span></h1><p className="body-large" style={{maxWidth:690}}>Start with the essentials, then add the services and support your business needs as it grows.</p></Reveal></div></section>
+    <section className="section" style={{paddingTop:20}}><div className="container" style={{maxWidth:900}}><Reveal><div style={{border:"1px solid rgba(36,91,219,.25)",borderRadius:24,padding:"clamp(24px,5vw,52px)",boxShadow:"0 24px 70px rgba(25,48,100,.07)"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:20,flexWrap:"wrap"}}><div><div className="eyebrow">NEXTSTAGE WEBSITE SUBSCRIPTION</div><h2 style={{fontSize:34,margin:"12px 0 0"}}>Your business, online.</h2></div><div style={{textAlign:"right"}}><div style={{fontSize:12,color:"var(--muted)"}}>No upfront setup fee</div><div style={{fontFamily:"var(--font-manrope)",fontSize:48,fontWeight:750,letterSpacing:"-.07em"}}>R999<span style={{fontSize:14,letterSpacing:0,color:"var(--muted)",fontWeight:500}}>/month</span></div></div></div>
+      <p className="body-large" style={{fontSize:15,margin:"18px 0 28px"}}>A professionally designed website and the essential digital foundations to help your business get moving. R0 upfront.</p>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(230px,1fr))",gap:"13px 24px"}}>{inclusions.map(x=><div key={x} style={{display:"flex",alignItems:"start",gap:10,fontSize:12,lineHeight:1.55}}><Check size={16} color="var(--blue)" style={{flexShrink:0,marginTop:1}}/>{x}</div>)}</div>
+      <div style={{marginTop:30,display:"flex",gap:12,flexWrap:"wrap"}}><Link className="button-primary" href="/start">Build your subscription <ArrowUpRight size={16}/></Link><Link className="button-secondary" href="/contact">Ask a question <ArrowRight size={15}/></Link></div>
+    </div></Reveal>
+    <div style={{display:"flex",gap:12,alignItems:"start",marginTop:18,color:"var(--muted)",fontSize:11,lineHeight:1.7}}><Info size={16} style={{flexShrink:0,marginTop:2}}/><p style={{margin:0}}>Domain inclusion is subject to standard domain eligibility and allowance. Premium domains and certain extensions may cost extra. Third-party services, additional mailboxes, extensive copywriting, new features and work outside the agreed scope are quoted separately. Subscription terms and cancellation conditions apply.</p></div>
+    </div></section>
+    <section className="section problem"><div className="container"><Reveal><div className="eyebrow">Build around your business</div><h2 className="section-title" style={{maxWidth:720,margin:"18px 0"}}>Add the capabilities you need. When you need them.</h2><p className="body-large" style={{maxWidth:700}}>Your website subscription is the foundation. E-commerce, Business Systems, AI & Automation, Brand & Creative and higher Care plans can be added as separate services. We'll confirm scope and pricing before anything is activated.</p></Reveal><div className="journey-grid">{[["E-commerce","Sell online with a store built around your products."],["AI & Automation","Connect assistants and workflows to reduce repetitive work."],["Business Systems","Bring customer management and business processes together."]].map(([a,b],i)=><Reveal key={a} delay={i*.07}><div className="journey-card"><b>OPTIONAL SERVICE</b><h3>{a}</h3><p>{b}</p></div></Reveal>)}</div></div></section>
+    <section className="cta-band"><div className="container"><h2>Start with the essentials.</h2><p>Build a subscription around where your business is today.</p><Link className="button-primary" href="/start">Start Your Business <ArrowUpRight size={16}/></Link></div></section>
+  </main><SiteFooter/></>;
+}
