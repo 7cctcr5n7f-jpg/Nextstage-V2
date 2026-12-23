@@ -365,3 +365,12 @@ html { scroll-padding-top: 92px; }
  .service-directory .service-card { min-height:0; padding:24px; }
  .pricing-feature-card { border-radius:18px !important; }
 }
+
+
+/* Subscription configurator review panel */
+.request-summary { padding:20px; border:1px solid rgba(36,91,219,.16); border-radius:14px; background:linear-gradient(135deg,#f7f9ff,#fff); }
+.request-summary-row { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; padding:12px 0; border-bottom:1px solid rgba(23,25,31,.07); font-size:12px; }
+.request-summary-row span { color:var(--muted); flex:0 0 38%; }
+.request-summary-row strong { text-align:right; font-weight:650; }
+.request-summary p { margin:14px 0 0; color:var(--muted); font-size:10px; line-height:1.65; }
+@media(max-width:560px) { .request-summary-row { flex-direction:column; gap:5px; } .request-summary-row strong { text-align:left; } }
