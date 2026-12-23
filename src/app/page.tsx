@@ -31,19 +31,24 @@ const steps = [
 ];
 
 function ProductVisual() {
-  return <div className="hero-art" aria-label="Illustration of a connected business dashboard">
+  return <div className="hero-art hero-scene" aria-label="A premium business website displayed on a laptop, with connected business tools">
     <div className="art-glow"/>
-    <div className="product-window">
-      <div className="window-top"><div className="window-dots"><i/><i/><i/></div><span className="window-label">YOUR BUSINESS, CONNECTED</span><span style={{fontSize:10,color:"#9aa1ad"}}>•••</span></div>
-      <div className="dashboard">
-        <div className="dash-side"><div className="dash-logo"/><div className="dash-line active"/><div className="dash-line"/><div className="dash-line"/><div className="dash-line"/><div className="dash-line" style={{width:"48%"}}/></div>
-        <div className="dash-main"><div className="dash-welcome">Your next stage starts here.</div><div className="dash-sub">A clearer view of your business essentials.</div>
-          <div className="dash-cards"><div className="dash-card"><small>Website</small><strong>Live</strong></div><div className="dash-card"><small>Brand</small><strong>Ready</strong></div><div className="dash-card"><small>Systems</small><strong>Connected</strong></div></div>
-          <div className="dash-chart">{[38,56,46,70,61,86,73,96,78,100].map((v,i)=><i key={i} style={{height:v+"%"}}/>)}</div>
+    <div className="device-stage">
+      <div className="laptop">
+        <div className="laptop-screen">
+          <div className="website-preview">
+            <div className="preview-nav"><b>NEXT<span>STAGE</span></b><small>WHAT WE DO　 ABOUT　 CONTACT</small><i>LET'S TALK ↗</i></div>
+            <div className="preview-hero"><div className="preview-kicker">YOUR BUSINESS. YOUR NEXT STAGE.</div><div className="preview-heading">Make room<br/>for <em>what's next.</em></div><div className="preview-copy">A clearer way to build, launch and grow.</div><div className="preview-button">Explore what's possible　↗</div></div>
+            <div className="preview-foot"><span>STRATEGY</span><span>DESIGN</span><span>TECHNOLOGY</span></div>
+          </div>
         </div>
+        <div className="laptop-base"><span/></div>
       </div>
+      <div className="phone"><div className="phone-island"/><div className="phone-brand">NEXT<span>STAGE</span></div><div className="phone-kicker">YOUR BUSINESS STARTS HERE</div><div className="phone-heading">Build your<br/><em>next stage.</em></div><div className="phone-lines"><i/><i/><i/></div><div className="phone-cta">Get started ↗</div></div>
+      <div className="tool-float email-float"><div className="tool-icon mail-icon">✉</div><div><b>Business email</b><small>Professional from day one</small></div><span className="tool-check">✓</span></div>
+      <div className="tool-float crm-float"><div className="tool-icon crm-icon">◎</div><div><b>Customer systems</b><small>Everything in sync</small></div><span className="tool-check">✓</span></div>
+      <div className="tool-float google-float"><div className="google-mark">G</div><div><b>Google Business</b><small>Ready to be discovered</small></div></div>
     </div>
-    <div className="float-card"><div className="float-icon"><Check size={17}/></div><div><strong>One partner. More possibilities.</strong><small>Everything working together.</small></div></div>
   </div>;
 }
 
