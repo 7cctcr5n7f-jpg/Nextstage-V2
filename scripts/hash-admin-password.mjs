@@ -1,4 +1,4 @@
-import { scryptSync, randomBytes } from "node:crypto";
+import { randomBytes, scryptSync } from "node:crypto";
 import { stdin, stdout } from "node:process";
 
 if (!stdin.isTTY || !stdin.setRawMode) {
@@ -26,7 +26,9 @@ stdin.on("data", (chunk) => {
       }
       const salt = randomBytes(16).toString("hex");
       const hash = scryptSync(password, salt, 64).toString("hex");
+      const sessionSecret = randomBytes(48).toString("hex");
       console.log(`ADMIN_PASSWORD_HASH=scrypt$${salt}$${hash}`);
+      console.log(`ADMIN_SESSION_SECRET=${sessionSecret}`);
       password = "";
       process.exit(0);
     }
