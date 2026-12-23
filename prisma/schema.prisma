@@ -1,0 +1,214 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id           String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerType String       @default("business") @map("customer_type")
+  businessName String?      @map("business_name")
+  contactName  String       @map("contact_name")
+  email        String
+  phone        String?
+  countryCode  String?      @map("country_code") @db.Char(2)
+  status       String       @default("lead")
+  source       String?
+  notes        String?
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime     @default(now()) @map("updated_at") @db.Timestamptz
+  subscriptions Subscription[]
+  websites     Website[]
+  projects     Project[]
+  supportRequests SupportRequest[]
+  activities   ActivityEvent[]
+  @@index([status])
+  @@map("customers")
+}
+
+model ServiceCatalog {
+  id           String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug         String @unique
+  name         String
+  description  String?
+  category     String
+  isActive     Boolean @default(true) @map("is_active")
+  displayOrder Int @default(0) @map("display_order")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @default(now()) @map("updated_at") @db.Timestamptz
+  items        SubscriptionItem[]
+  @@map("service_catalog")
+}
+
+model Subscription {
+  id                String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId        String @map("customer_id") @db.Uuid
+  planName          String @map("plan_name")
+  status            String @default("pending")
+  currency          String @default("ZAR") @db.Char(3)
+  monthlyAmount     Decimal @default(0) @map("monthly_amount") @db.Decimal(12,2)
+  billingDay        Int? @map("billing_day") @db.SmallInt
+  startDate         DateTime? @map("start_date") @db.Date
+  nextBillingDate   DateTime? @map("next_billing_date") @db.Date
+  cancellationDate  DateTime? @map("cancellation_date") @db.Date
+  paymentMethod     String? @map("payment_method")
+  externalReference String? @map("external_reference")
+  notes             String?
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime @default(now()) @map("updated_at") @db.Timestamptz
+  customer          Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  items             SubscriptionItem[]
+  websites          Website[]
+  payments          PaymentRecord[]
+  @@index([customerId])
+  @@index([status])
+  @@map("subscriptions")
+}
+
+model SubscriptionItem {
+  id             String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriptionId String @map("subscription_id") @db.Uuid
+  serviceId      String? @map("service_id") @db.Uuid
+  itemName       String @map("item_name")
+  quantity       Int @default(1)
+  monthlyAmount  Decimal @default(0) @map("monthly_amount") @db.Decimal(12,2)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  service        ServiceCatalog? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  @@map("subscription_items")
+}
+
+model Website {
+  id             String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId     String @map("customer_id") @db.Uuid
+  subscriptionId String? @map("subscription_id") @db.Uuid
+  name           String
+  primaryDomain  String? @map("primary_domain")
+  status         String @default("planned")
+  hostingProvider String @default("Vercel") @map("hosting_provider")
+  repositoryUrl  String? @map("repository_url")
+  deploymentUrl  String? @map("deployment_url")
+  careStatus     String @default("included") @map("care_status")
+  launchedAt     DateTime? @map("launched_at") @db.Timestamptz
+  notes          String?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime @default(now()) @map("updated_at") @db.Timestamptz
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  projects       Project[]
+  supportRequests SupportRequest[]
+  @@index([customerId])
+  @@index([status])
+  @@map("websites")
+}
+
+model Project {
+  id          String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId  String @map("customer_id") @db.Uuid
+  websiteId   String? @map("website_id") @db.Uuid
+  name        String
+  projectType String @default("website") @map("project_type")
+  status      String @default("not_started")
+  priority    String @default("normal")
+  startDate   DateTime? @map("start_date") @db.Date
+  targetDate  DateTime? @map("target_date") @db.Date
+  completedAt DateTime? @map("completed_at") @db.Timestamptz
+  ownerName   String? @map("owner_name")
+  summary     String?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  website     Website? @relation(fields: [websiteId], references: [id], onDelete: SetNull)
+  milestones  ProjectMilestone[]
+  activities  ActivityEvent[]
+  @@index([customerId])
+  @@index([status])
+  @@map("projects")
+}
+
+model ProjectMilestone {
+  id          String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  projectId   String @map("project_id") @db.Uuid
+  title       String
+  description String?
+  status      String @default("pending")
+  dueDate     DateTime? @map("due_date") @db.Date
+  completedAt DateTime? @map("completed_at") @db.Timestamptz
+  sortOrder   Int @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz
+  project     Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  @@index([projectId, sortOrder])
+  @@map("project_milestones")
+}
+
+model SupportRequest {
+  id          String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId  String @map("customer_id") @db.Uuid
+  websiteId   String? @map("website_id") @db.Uuid
+  subject     String
+  description String
+  status      String @default("open")
+  priority    String @default("normal")
+  channel     String @default("email")
+  assignedTo  String? @map("assigned_to")
+  resolvedAt  DateTime? @map("resolved_at") @db.Timestamptz
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz
+  customer    Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  website     Website? @relation(fields: [websiteId], references: [id], onDelete: SetNull)
+  @@index([status])
+  @@index([customerId])
+  @@map("support_requests")
+}
+
+model PaymentRecord {
+  id                String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  subscriptionId    String @map("subscription_id") @db.Uuid
+  amount            Decimal @db.Decimal(12,2)
+  currency          String @default("ZAR") @db.Char(3)
+  status            String @default("pending")
+  provider          String @default("manual")
+  providerReference String? @map("provider_reference")
+  dueDate           DateTime? @map("due_date") @db.Date
+  paidAt            DateTime? @map("paid_at") @db.Timestamptz
+  notes             String?
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz
+  subscription      Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Restrict)
+  @@index([subscriptionId])
+  @@index([status])
+  @@map("payment_records")
+}
+
+model ActivityEvent {
+  id          String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  customerId  String? @map("customer_id") @db.Uuid
+  projectId   String? @map("project_id") @db.Uuid
+  eventType   String @map("event_type")
+  title       String
+  description String?
+  actor       String @default("owner")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  customer    Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  project     Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  @@index([createdAt])
+  @@map("activity_events")
+}
+
+model ContentEntry {
+  id          String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  contentType String @map("content_type")
+  slug        String
+  title       String
+  body        Json @default("{}")
+  status      String @default("draft")
+  publishedAt DateTime? @map("published_at") @db.Timestamptz
+  updatedBy   String? @map("updated_by")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt   DateTime @default(now()) @map("updated_at") @db.Timestamptz
+  @@unique([contentType, slug])
+  @@map("content_entries")
+}
