@@ -59,3 +59,30 @@ This repository is the central NextStage platform. Customer websites remain inde
 ## Development status
 
 Project foundation established. Implementation must follow the approved NextStage master blueprint and previously agreed decisions.
+
+## Owner workspace and database
+
+The owner workspace is available at `/admin`. It uses a private server-side session cookie and is protected by the root `middleware.ts`.
+
+### Required Vercel environment variables
+
+Set these for Production, Preview and Development:
+
+- `DATABASE_URL`: Neon PostgreSQL pooled connection string. Already configured in the connected Vercel project.
+- `ADMIN_EMAIL`: the owner's sign-in email address.
+- `ADMIN_PASSWORD_HASH`: a scrypt password hash, never the raw password.
+- `ADMIN_SESSION_SECRET`: a random secret of at least 32 characters.
+
+Generate the password hash and session secret locally from the repository root:
+
+```bash
+node scripts/hash-admin-password.mjs
+```
+
+The script hides password input and prints the two generated environment variable values. Add those values to Vercel as encrypted environment variables. Do not commit them to GitHub or paste them into source files.
+
+### Database
+
+The Neon PostgreSQL project is named `nextstage-platform`, with database `nextstage`. The Prisma schema is in `prisma/schema.prisma`. The initial database tables cover customers, services, subscriptions, subscription items, websites, projects, project milestones, support requests, payment records, activity events and editable content entries.
+
+The initial service catalogue is seeded with the seven NextStage service pillars. Payment collection and Netcash integration are not connected; payment records are currently for owner-managed tracking.
