@@ -923,3 +923,41 @@ html { scroll-padding-top: 92px; }
 @media(prefers-reduced-motion:reduce){
  .hero-reference .laptop,.hero-reference .phone,.hero-reference .tool-float,.hero-reference .hero-orbit{animation:none!important}
 }
+
+
+/* Composition correction from visual review: clear laptop headline, phone to the outside */
+.hero-reference .hero-scene,
+.hero-reference .device-stage { overflow:visible; }
+.hero-reference .laptop {
+  width:min(100%,730px);
+  right:-1%;
+  top:20%;
+}
+.hero-reference .website-preview {
+  min-height:385px;
+  background:#fff;
+}
+.hero-reference .preview-hero {
+  background:
+    linear-gradient(90deg,rgba(5,28,62,.96) 0%,rgba(5,34,74,.88) 43%,rgba(5,34,74,.12) 100%),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1500&q=85") center/cover;
+}
+.hero-reference .phone {
+  left:-3%;
+  top:43%;
+  width:132px;
+  min-height:270px;
+  transform:rotate(8deg);
+}
+@media(max-width:1100px) {
+ .hero-reference .laptop { width:100%;right:-2%;top:22%; }
+ .hero-reference .phone { left:-2%;top:43%;width:120px;min-height:245px; }
+}
+@media(max-width:900px) {
+ .hero-reference .laptop { width:min(91%,700px);right:2%;top:14%; }
+ .hero-reference .phone { left:3%;top:40%;width:125px;min-height:255px; }
+}
+@media(max-width:560px) {
+ .hero-reference .laptop { width:88%;right:0;top:19%; }
+ .hero-reference .phone { left:1%;top:43%;width:84px;min-height:178px; }
+}
