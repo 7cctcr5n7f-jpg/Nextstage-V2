@@ -32,11 +32,10 @@ const steps = [
 ];
 
 function ProductVisual() {
-  return <div className="hero-art hero-scene" aria-label="Laptop and phone showing a connected business website, with professional email, Google Business and growth cards">
+  return <div className="hero-art hero-scene" aria-label="Real NextStage client websites shown across laptop and mobile screens">
     <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
-    <span className="orbit-node orbit-node-one"/><span className="orbit-node orbit-node-two"/><span className="orbit-node orbit-node-three"/>
-    <div className="hero-device-laptop"><div className="laptop-screen"><div className="device-browser"><i/><i/><i/><span>yourbusiness.com</span></div><div className="device-website"><div className="device-web-copy"><small>YOUR BUSINESS. OUR SUPPORT.</small><strong>Dream.<br/>Build. Grow.</strong><span>Get started <ArrowRight size={10}/></span></div><div className="device-building"><div/><div/><div/></div></div><div className="device-web-tiles"><i/><i/><i/></div></div><div className="laptop-base"/></div>
-    <div className="hero-device-phone"><div className="phone-notch"/><div className="phone-screen"><small>YOUR BUSINESS</small><strong>Dream.<br/>Build.<br/>Grow.</strong><div className="phone-cta">Get started →</div><div className="phone-building"/></div></div>
+    <div className="hero-showcase-main"><div className="showcase-browser"><i/><i/><i/><span>tenrounds.co.za</span></div><img src="https://tenrounds.co.za/hero-home.png" alt="TENROUNDS live website photography" fetchPriority="high"/><div className="showcase-site-label"><b>TENROUNDS</b><span>LIVE CLIENT WEBSITE</span></div></div>
+    <div className="hero-showcase-phone"><div className="showcase-phone-top">southafricapadelleague.co.za</div><img src="https://www.southafricapadelleague.co.za/landing/celebrate.png" alt="South African Padel League platform imagery"/></div>
     <div className="hero-float-card email-float"><span className="float-card-icon">✉</span><span><b>Professional Email</b><small>you@yourbusiness.com</small></span><i>✓</i></div>
     <div className="hero-float-card google-float"><span className="google-mark">G</span><span><b>Google Business</b><small>✓ Verified · Map listing</small></span></div>
     <div className="hero-float-card growth-float"><span><b>Your Growth</b><small>More visibility. More opportunity.</small></span><strong>↗</strong><div className="growth-bars"><i/><i/><i/><i/><i/></div></div>
