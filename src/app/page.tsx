@@ -85,7 +85,9 @@ export default function HomePage() {
             <Reveal delay={.16}><a className="project-card real-project tpt-project" href="https://www.southafricapadelleague.co.za/" target="_blank" rel="noreferrer"><div className="real-project-image"><img src="https://www.southafricapadelleague.co.za/landing/promotion-action.png" alt="Padel player competing in a match under stadium lights" loading="lazy"/><span className="real-project-overlay">EXPLORE PADEL PLATFORM ↗</span><div className="real-project-caption"><b>TPT · THE PADEL TOUR</b><span>THE NEXT POINT.</span></div></div><div className="project-info"><small>Sport · Digital experience</small><h3>TPT · The Padel Tour</h3><p>A dedicated padel competition experience. Case-study imagery to be connected to its live site.</p></div></a></Reveal>
           </div>
         </div>
-        <section className="section"><div className="container how-grid">
+      </div></section>
+
+      <section className="section"><div className="container how-grid">
         <Reveal><div className="eyebrow">A clear way forward</div><h2 className="section-title" style={{margin:"18px 0 18px"}}>From first conversation to what's next.</h2><p className="body-large">A considered process that keeps the moving parts connected and the next step clear.</p></Reveal>
         <div className="steps">{steps.map(([num,title,copy],i)=><Reveal key={num} delay={i*.06}><div className="step"><span className="step-num">{num}</span><div><h3>{title}</h3><p>{copy}</p></div></div></Reveal>)}</div>
       </div></section>
