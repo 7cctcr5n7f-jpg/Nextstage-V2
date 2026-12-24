@@ -31,12 +31,14 @@ const steps = [
 ];
 
 function ProductVisual() {
-  return <div className="hero-art hero-scene" aria-label="A connected digital business experience">
-    <div className="hero-visual-glow"/>
-    <div className="hero-visual-frame">
-      <img src="/nextstage-hero.svg" alt="A refined digital workspace with a website experience and connected business tools" />
-    </div>
-    <div className="hero-visual-caption"><span className="hero-caption-dot"/><span>ONE PARTNER. EVERY NEXT STEP.</span></div>
+  return <div className="hero-art hero-scene" aria-label="Laptop and phone showing a connected business website, with professional email, Google Business and growth cards">
+    <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
+    <span className="orbit-node orbit-node-one"/><span className="orbit-node orbit-node-two"/><span className="orbit-node orbit-node-three"/>
+    <div className="hero-device-laptop"><div className="laptop-screen"><div className="device-browser"><i/><i/><i/><span>yourbusiness.com</span></div><div className="device-website"><div className="device-web-copy"><small>YOUR BUSINESS. OUR SUPPORT.</small><strong>Dream.<br/>Build. Grow.</strong><span>Get started <ArrowRight size={10}/></span></div><div className="device-building"><div/><div/><div/></div></div><div className="device-web-tiles"><i/><i/><i/></div></div><div className="laptop-base"/></div>
+    <div className="hero-device-phone"><div className="phone-notch"/><div className="phone-screen"><small>YOUR BUSINESS</small><strong>Dream.<br/>Build.<br/>Grow.</strong><div className="phone-cta">Get started →</div><div className="phone-building"/></div></div>
+    <div className="hero-float-card email-float"><span className="float-card-icon">✉</span><span><b>Professional Email</b><small>you@yourbusiness.com</small></span><i>✓</i></div>
+    <div className="hero-float-card google-float"><span className="google-mark">G</span><span><b>Google Business</b><small>✓ Verified · Map listing</small></span></div>
+    <div className="hero-float-card growth-float"><span><b>Your Growth</b><small>More visibility. More opportunity.</small></span><strong>↗</strong><div className="growth-bars"><i/><i/><i/><i/><i/></div></div>
   </div>;
 }
 
@@ -47,11 +49,11 @@ export default function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <Reveal><div className="eyebrow">A better way to build a business</div></Reveal>
+            <Reveal><div className="eyebrow hero-kicker"><i/> YOUR GROWTH PARTNER</div></Reveal>
             <Reveal delay={.08}><h1 className="display" style={{margin:"22px 0 0"}}>Your business<br/>starts <span style={{color:"var(--blue)"}}>here.</span></h1></Reveal>
-            <Reveal delay={.16}><p className="body-large">Everything you need to start, establish and grow your business. From business setup and branding to websites, business systems and AI automation, we bring it all together under one partner.</p></Reveal>
+            <Reveal delay={.16}><p className="body-large">Everything your business needs to get started, established and growing. One partner to bring it all together.</p></Reveal>
             <Reveal delay={.24}><div className="hero-actions"><Link className="button-primary" href="/start">Start Your Business <ArrowUpRight size={16}/></Link><Link className="button-secondary" href="/what-we-do">Explore What We Do <ArrowRight size={15}/></Link></div></Reveal>
-            <div className="hero-note">A BUSINESS LAUNCH PARTNER FOR WHAT COMES NEXT</div>
+            
           </div>
           <Reveal delay={.18}><ProductVisual/></Reveal>
         </div>
