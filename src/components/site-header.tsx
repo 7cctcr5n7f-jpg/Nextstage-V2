@@ -21,7 +21,7 @@ export function SiteHeader() {
     <div className="container header-inner">
       <Link href="/" className="wordmark" aria-label="NextStage home">NEXT<span>STAGE</span><small>BUSINESS LAUNCH PARTNER</small></Link>
       <nav className="nav-links" aria-label="Main navigation">
-        {links.map(([label, href]) => <Link key={href} href={href} className={pathname===href || (href==="/what-we-do" && pathname.startsWith("/services/")) ? "active" : ""}>{label}{href==="/what-we-do"&&<ChevronDown size={12}/ >}{(pathname===href || (href==="/what-we-do" && pathname.startsWith("/services/"))) && <motion.i layoutId="nav-active" className="nav-active-line" transition={{type:"spring",stiffness:500,damping:38}}/>}</Link>)}
+        {links.map(([label, href]) => <Link key={href} href={href} className={pathname===href || (href==="/what-we-do" && pathname.startsWith("/services/")) ? "active" : ""}>{label}{href==="/what-we-do"&&<ChevronDown size={12}/>}{(pathname===href || (href==="/what-we-do" && pathname.startsWith("/services/"))) && <motion.i layoutId="nav-active" className="nav-active-line" transition={{type:"spring",stiffness:500,damping:38}}/>}</Link>)}
       </nav>
       <Link href="/start" className="button-primary header-cta">Start Your Business <ArrowUpRight size={15}/></Link>
       <button className="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={23}/> : <Menu size={23}/>}</button>
