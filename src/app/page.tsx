@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Sparkles, Globe2, Layers3, MonitorSmartphone,
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Reveal } from "@/components/reveal";
+import { PinnedStory } from "@/components/pinned-story";
 
 const services = [
   { icon: Building2, title: "Business Setup", copy: "A clearer path from business idea to business-ready.", href: "/services/business-setup" },
@@ -61,12 +62,7 @@ export default function HomePage() {
 
       <div className="trust-strip"><div className="container trust-inner"><span>One connected partner</span><span>From idea to growth</span><span>Built around your business</span><span>Ready for what's next</span></div></div>
 
-      <section className="section problem">
-        <div className="container problem-grid">
-          <Reveal className="problem-copy"><div className="eyebrow">A simpler way forward</div><h2 className="section-title" style={{margin:"18px 0 20px"}}>Starting a business shouldn't feel like starting ten different projects.</h2><p className="body-large">Different suppliers. Disconnected tools. Endless decisions. Building a business is already a big enough job. Getting the essentials in place should feel simpler.</p></Reveal>
-          <Reveal delay={.12}><div className="problem-tiles"><div className="problem-tile"><span>01</span><strong>Too many people to coordinate</strong></div><div className="problem-tile"><span>02</span><strong>Tools that don't work together</strong></div><div className="problem-tile"><span>03</span><strong>No clear place to start</strong></div><div className="problem-tile"><span>04</span><strong>Support that stops at launch</strong></div></div></Reveal>
-        </div>
-      </section>
+      <PinnedStory/>
 
       <section className="solution-band"><div className="container"><Reveal><div className="eyebrow">Meet your business launch partner</div><h2>Everything your business needs.<br/><span>One partner.</span></h2></Reveal></div></section>
 
@@ -83,14 +79,14 @@ export default function HomePage() {
 
       <section className="section portfolio"><div className="container">
         <Reveal><div className="portfolio-head"><div><div className="eyebrow">Selected work</div><h2 className="section-title" style={{margin:"18px 0 0"}}>Good ideas deserve<br/>great execution.</h2></div><Link className="button-secondary" href="/work">Explore our work <ArrowRight size={15}/></Link></div></Reveal>
-        <div className="portfolio-grid">
-          <Reveal><article className="project-card"><div className="project-visual dark"><div className="project-ui dark-ui"><div className="project-ui-top"><span>TENROUNDS</span><span>TRAIN · MOVE · GROW</span></div><div className="project-ui-title">30 minutes.<br/>10 rounds.<br/><span style={{color:"#6f94ff"}}>All heart.</span></div><div className="project-ui-lines"><i/><i/><i/></div></div></div><div className="project-info"><small>Fitness · Digital presence</small><h3>TENROUNDS</h3><p>A boutique fitness brand with a focused digital experience.</p></div></article></Reveal>
-          <div style={{display:"grid",gap:16}}><Reveal delay={.1}><article className="project-card"><div className="project-visual blue"><div className="project-ui"><div className="project-ui-top"><span>SAPL</span><span>PADEL LEAGUE</span></div><div className="project-ui-title" style={{color:"var(--blue)"}}>Play your<br/>next match.</div><div className="project-ui-lines"><i/><i/><i/></div></div></div><div className="project-info"><small>Sport · Digital platform</small><h3>SAPL</h3><p>A platform concept built around the padel community.</p></div></article></Reveal><Reveal delay={.16}><article className="project-card"><div className="project-visual light"><div className="project-ui"><div className="project-ui-top"><span>TPT</span><span>THE PADEL TOUR</span></div><div className="project-ui-title">The next<br/><span style={{color:"var(--blue)"}}>point.</span></div><div className="project-ui-lines"><i/><i/><i/></div></div></div><div className="project-info"><small>Sport · Digital platform</small><h3>TPT · The Padel Tour</h3><p>A dedicated digital experience for competitive padel.</p></div></article></Reveal></div>
+        <div className="portfolio-grid portfolio-real">
+          <Reveal><a className="project-card real-project tenrounds-project" href="https://tenrounds.co.za/" target="_blank" rel="noreferrer"><div className="real-project-image"><img src="https://tenrounds.co.za/hero-home.png" alt="TENROUNDS member training in the gym" loading="lazy"/><span className="real-project-overlay">VIEW LIVE WEBSITE ↗</span><div className="real-project-caption"><b>TENROUNDS</b><span>30 MINUTES. 10 ROUNDS. ALL HEART.</span></div></div><div className="project-info"><small>Fitness · Brand · Digital experience</small><h3>TENROUNDS</h3><p>A complete digital experience for a coach-supported 30-minute HIIT studio in Pretoria East.</p></div></a></Reveal>
+          <div className="real-project-stack">
+            <Reveal delay={.1}><a className="project-card real-project sapl-project" href="https://www.southafricapadelleague.co.za/" target="_blank" rel="noreferrer"><div className="real-project-image"><img src="https://www.southafricapadelleague.co.za/landing/celebrate.png" alt="South African Padel League players celebrating under court lights" loading="lazy"/><span className="real-project-overlay">VIEW LIVE PLATFORM ↗</span><div className="real-project-caption"><b>SAPL</b><span>MORE THAN A MATCH. A SEASON. A LEGACY.</span></div></div><div className="project-info"><small>Sport · Digital platform</small><h3>South African Padel League</h3><p>A team-based league platform with fixtures, rankings, clubs and competition.</p></div></a></Reveal>
+            <Reveal delay={.16}><a className="project-card real-project tpt-project" href="https://www.southafricapadelleague.co.za/" target="_blank" rel="noreferrer"><div className="real-project-image"><img src="https://www.southafricapadelleague.co.za/landing/promotion-action.png" alt="Padel player competing in a match under stadium lights" loading="lazy"/><span className="real-project-overlay">EXPLORE PADEL PLATFORM ↗</span><div className="real-project-caption"><b>TPT · THE PADEL TOUR</b><span>THE NEXT POINT.</span></div></div><div className="project-info"><small>Sport · Digital experience</small><h3>TPT · The Padel Tour</h3><p>A dedicated padel competition experience. Case-study imagery to be connected to its live site.</p></div></a></Reveal>
+          </div>
         </div>
-        <p style={{fontSize:10,color:"var(--muted)",marginTop:14}}>Project visuals shown here are conceptual placeholders. Approved project screenshots and descriptions will replace them before publication.</p>
-      </div></section>
-
-      <section className="section"><div className="container how-grid">
+        <section className="section"><div className="container how-grid">
         <Reveal><div className="eyebrow">A clear way forward</div><h2 className="section-title" style={{margin:"18px 0 18px"}}>From first conversation to what's next.</h2><p className="body-large">A considered process that keeps the moving parts connected and the next step clear.</p></Reveal>
         <div className="steps">{steps.map(([num,title,copy],i)=><Reveal key={num} delay={i*.06}><div className="step"><span className="step-num">{num}</span><div><h3>{title}</h3><p>{copy}</p></div></div></Reveal>)}</div>
       </div></section>
