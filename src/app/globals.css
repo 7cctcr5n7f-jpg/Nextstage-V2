@@ -793,3 +793,133 @@ html { scroll-padding-top: 92px; }
  .hero-reference .tool-float { padding:7px 8px;min-width:0; }
  .hero-reference .email-float { left:0;top:0; }.hero-reference .crm-float { right:0;top:35px; }.hero-reference .google-float { right:0;bottom:0; }
 }
+
+
+/* Final hero reset: one continuous, balanced device composition */
+.hero-reference{
+  position:relative;
+  min-height:clamp(650px,calc(100svh - 78px),820px);
+  padding:42px 0 46px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 54% 82% at 83% 49%,rgba(36,105,238,.34) 0%,rgba(94,157,255,.22) 42%,transparent 76%),
+    radial-gradient(ellipse 38% 55% at 73% 91%,rgba(36,91,219,.19),transparent 72%),
+    linear-gradient(105deg,#fff 0%,#fff 35%,#f5f8ff 56%,#dceaff 100%);
+}
+.hero-reference::before{
+  content:"";position:absolute;z-index:0;inset:0 0 0 42%;
+  background:radial-gradient(ellipse at 73% 45%,rgba(27,105,239,.19),transparent 68%);
+  pointer-events:none;
+}
+.hero-reference::after{
+  content:"";position:absolute;z-index:0;left:43%;right:-10%;bottom:-18%;height:46%;
+  border:1px solid rgba(36,91,219,.18);border-radius:50%;transform:rotate(-8deg);
+  pointer-events:none;
+}
+.hero-reference .hero-grid{
+  position:relative;z-index:1;width:min(1480px,calc(100% - 88px));
+  min-height:650px;grid-template-columns:minmax(390px,.88fr) minmax(0,1.12fr);gap:0;
+}
+.hero-reference .hero-copy{padding:0 0 18px;max-width:600px}
+.hero-reference .display{font-size:clamp(4rem,6.05vw,6.2rem);line-height:.94;letter-spacing:-.078em;font-weight:760}
+.hero-reference .hero-copy .body-large{max-width:560px;margin:26px 0 28px;font-size:clamp(1.05rem,1.42vw,1.25rem);line-height:1.48;color:#222b3b}
+.hero-reference .hero-actions{gap:14px}
+.hero-reference .hero-actions .button-primary,.hero-reference .hero-actions .button-secondary{min-height:60px;padding-inline:26px}
+.hero-reference .hero-scene{position:relative;width:100%;min-height:620px;margin:0;overflow:visible}
+.hero-reference .device-stage{position:relative;width:100%;min-height:620px;display:block;overflow:visible}
+.hero-reference .laptop{
+  position:absolute;z-index:2;width:min(94%,690px);right:2%;top:21%;
+  transform:none;animation:hero-device-settle 1.1s cubic-bezier(.16,1,.3,1) both,hero-device-hover 8s ease-in-out 1.1s infinite;
+}
+.hero-reference .laptop-screen{padding:9px 9px 0;border:2px solid #1b2a3f;border-bottom:0;border-radius:18px 18px 5px 5px;background:linear-gradient(145deg,#27384f,#071321);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.hero-reference .website-preview{min-height:370px;background:#fff;border-radius:8px 8px 2px 2px}
+.hero-reference .preview-nav{height:42px;padding:0 17px}
+.hero-reference .preview-nav b{font-size:12px}
+.hero-reference .preview-nav small{font-size:7px}
+.hero-reference .preview-hero{
+  min-height:270px;padding:43px 36px 24px;
+  background:linear-gradient(90deg,rgba(5,29,67,.97) 0%,rgba(5,39,89,.92) 48%,rgba(5,39,89,.08) 100%),url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85") center/cover;
+  color:#fff;
+}
+.hero-reference .preview-kicker{color:#b9d4ff}
+.hero-reference .preview-heading{font-size:clamp(36px,4.1vw,57px);color:#fff}
+.hero-reference .preview-heading em{color:#8fbaff}
+.hero-reference .preview-copy{color:#d9e7ff;font-size:10px}
+.hero-reference .preview-foot{height:48px;background:#fff;color:#66748b;font-size:7px}
+.hero-reference .laptop-base{height:17px;margin:0 -5%;border-radius:0 0 48% 48%}
+.hero-reference .phone{
+  z-index:4;left:7%;right:auto;top:38%;bottom:auto;width:148px;min-height:292px;
+  padding:25px 12px 14px;border:5px solid #172236;border-radius:27px;background:#fff;
+  transform:rotate(7deg);animation:hero-phone-enter .95s .12s cubic-bezier(.16,1,.3,1) both,hero-phone-hover 7s ease-in-out 1s infinite;
+}
+.hero-reference .phone-heading{font-size:23px}
+.hero-reference .email-float{z-index:6;left:4%;top:7%;min-width:220px}
+.hero-reference .crm-float{z-index:6;right:1%;left:auto;top:8%;min-width:215px}
+.hero-reference .google-float{
+  z-index:6;right:0;left:auto;bottom:7%;top:auto;min-width:220px;
+  padding:16px 18px;border-radius:15px;
+}
+.hero-reference .google-float b{font-size:12px}
+.hero-reference .google-float small{font-size:9px}
+.hero-reference .hero-orbit-one{z-index:1;width:92%;height:72%;right:-1%;top:10%;border:2px solid rgba(36,91,219,.5);border-left-color:transparent;border-bottom-color:rgba(36,91,219,.14);transform:rotate(-15deg)}
+.hero-reference .hero-orbit-two{z-index:1;width:108%;height:90%;right:-4%;top:5%;border:1px solid rgba(36,91,219,.22);border-top-color:transparent;transform:rotate(13deg)}
+.hero-reference .hero-orbit-node{z-index:5}
+@keyframes hero-device-settle{from{opacity:0;transform:translate3d(45px,24px,0) scale(.95)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes hero-device-hover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes hero-phone-enter{from{opacity:0;translate:-26px 18px;rotate:12deg}to{opacity:1;translate:0 0;rotate:7deg}}
+@keyframes hero-phone-hover{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:1100px){
+ .hero-reference .hero-grid{width:calc(100% - 56px);grid-template-columns:minmax(350px,.85fr) minmax(0,1.15fr)}
+ .hero-reference .hero-scene,.hero-reference .device-stage{min-height:570px}
+ .hero-reference .laptop{width:98%;right:0;top:23%}
+ .hero-reference .phone{left:2%;width:125px;min-height:255px}
+ .hero-reference .website-preview{min-height:320px}
+ .hero-reference .preview-hero{min-height:230px;padding:34px 27px 20px}
+}
+@media(max-width:900px){
+ .hero-reference{min-height:0;padding:54px 0 25px}
+ .hero-reference .hero-grid{width:calc(100% - 48px);grid-template-columns:1fr;min-height:0}
+ .hero-reference .hero-copy{max-width:690px}
+ .hero-reference .hero-scene,.hero-reference .device-stage{min-height:520px}
+ .hero-reference .laptop{width:min(88%,680px);right:5%;top:15%}
+ .hero-reference .phone{left:8%;top:35%;width:130px;min-height:265px}
+ .hero-reference .email-float{left:5%;top:1%}
+ .hero-reference .crm-float{right:2%;top:2%}
+ .hero-reference .google-float{right:2%;bottom:4%}
+}
+@media(max-width:560px){
+ .hero-reference{padding:42px 0 18px}
+ .hero-reference .hero-grid{width:calc(100% - 38px)}
+ .hero-reference .display{font-size:clamp(3.15rem,13.3vw,4.25rem)}
+ .hero-reference .hero-copy .body-large{font-size:1rem;line-height:1.5;margin:20px 0 23px}
+ .hero-reference .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .hero-reference .hero-actions .button-primary,.hero-reference .hero-actions .button-secondary{min-height:52px;padding:0 11px;font-size:11px;gap:6px}
+ .hero-reference .hero-scene,.hero-reference .device-stage{min-height:350px}
+ .hero-reference .laptop{width:87%;right:1%;top:19%}
+ .hero-reference .website-preview{min-height:205px}
+ .hero-reference .preview-nav{height:28px;padding:0 9px}
+ .hero-reference .preview-nav b{font-size:8px}
+ .hero-reference .preview-nav small{display:none}
+ .hero-reference .preview-hero{min-height:145px;padding:23px 16px 12px}
+ .hero-reference .preview-kicker{font-size:5px}
+ .hero-reference .preview-heading{font-size:29px;margin-top:8px}
+ .hero-reference .preview-copy{font-size:6px;margin-top:7px}
+ .hero-reference .preview-button{margin-top:8px;padding:5px 8px;font-size:5px}
+ .hero-reference .preview-foot{height:30px;padding:8px 12px;gap:9px;font-size:4px}
+ .hero-reference .phone{left:3%;top:40%;width:88px;min-height:185px;padding:19px 7px 8px;border-width:4px;border-radius:18px}
+ .hero-reference .phone-heading{font-size:16px}
+ .hero-reference .phone-kicker{margin-top:14px}
+ .hero-reference .phone-cta{margin-top:8px}
+ .hero-reference .email-float{left:0;top:0;min-width:0}
+ .hero-reference .crm-float{right:0;top:0;min-width:0}
+ .hero-reference .google-float{right:0;bottom:0;min-width:0;padding:8px 10px}
+ .hero-reference .tool-float{gap:5px;padding:7px 8px;border-radius:9px}
+ .hero-reference .tool-float b{font-size:7px}
+ .hero-reference .tool-float small{font-size:5px}
+ .hero-reference .tool-icon,.hero-reference .google-mark{width:20px;height:20px;font-size:12px}
+ .hero-reference .google-float small{font-size:5px}
+ .hero-reference .google-float b{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-reference .laptop,.hero-reference .phone,.hero-reference .tool-float,.hero-reference .hero-orbit{animation:none!important}
+}
