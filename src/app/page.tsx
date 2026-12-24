@@ -32,24 +32,25 @@ const steps = [
 ];
 
 function ProductVisual() {
-  return <div className="hero-art hero-scene" aria-label="NEXTSTAGE business website displayed across laptop and mobile devices">
-    <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
-    <span className="hero-orbit-node node-a"/><span className="hero-orbit-node node-b"/><span className="hero-orbit-node node-c"/>
-    <div className="hero-device-laptop">
-      <div className="hero-device-screen">
-        <div className="hero-browser-bar"><span className="browser-dots"><i/><i/><i/></span><span>yourbusiness.co.za</span><span className="browser-secure">● SECURE</span></div>
-        <div className="hero-site-screen">
-          <div className="hero-site-nav"><b>NEXT<span>STAGE</span></b><small>HOME　 ABOUT　 SERVICES　 CONTACT</small><i>GET STARTED ↗</i></div>
-          <div className="hero-site-main"><div><small>YOUR BUSINESS. YOUR NEXT STAGE.</small><strong>Dream.<br/>Build. <em>Grow.</em></strong><p>Your business. Our support.</p><i>Get Started ↗</i></div><div className="hero-site-building"><span/><span/><span/><span/><span/><span/></div></div>
-          <div className="hero-site-bottom"><span>01　LAUNCH FASTER</span><span>02　GROW SMARTER</span><span>03　BUILT AROUND YOU</span></div>
+  return <div className="hero-scene" aria-label="A professional business website displayed on laptop and mobile devices">
+    <div className="device-stage">
+      <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
+      <span className="hero-orbit-node node-a"/><span className="hero-orbit-node node-b"/><span className="hero-orbit-node node-c"/>
+      <div className="laptop">
+        <div className="laptop-screen">
+          <div className="website-preview">
+            <div className="preview-nav"><b>NEXT<span>STAGE</span></b><small>HOME　 ABOUT　 SERVICES　 WORK　 CONTACT</small><i>GET STARTED ↗</i></div>
+            <div className="preview-hero"><div className="preview-kicker">YOUR BUSINESS. YOUR NEXT STAGE.</div><div className="preview-heading">Modern Business.<br/><em>Built to Grow.</em></div><div className="preview-copy">Professional websites, digital presence<br/>and smart business solutions.</div><span className="preview-button">Let's talk ↗</span></div>
+            <div className="preview-foot"><span>✧ LAUNCH FASTER</span><span>↗ GROW SMARTER</span><span>◇ BUILT AROUND YOU</span></div>
+          </div>
         </div>
+        <div className="laptop-base"><span/></div>
       </div>
-      <div className="hero-laptop-base"/>
+      <div className="phone"><div className="phone-island"/><div className="phone-brand">NEXT<span>STAGE</span></div><div className="phone-kicker">YOUR BUSINESS</div><div className="phone-heading">Modern<br/>Business.<br/><em>Built to Grow.</em></div><div className="phone-lines"><i/><i/><i/></div><div className="phone-cta">Let's talk ↗</div></div>
+      <div className="tool-float email-float"><span className="tool-icon mail-icon">✉</span><span><b>Professional Email</b><small>you@yourbusiness.com</small></span><strong className="tool-check">✓</strong></div>
+      <div className="tool-float crm-float"><span className="google-mark">G</span><span><b>Google Business</b><small>✓ Verified · Map listing</small></span></div>
+      <div className="tool-float google-float"><span><b>Your Growth</b><small>More visibility. More opportunity.</small></span><strong className="tool-check">↗</strong></div>
     </div>
-    <div className="hero-device-phone"><div className="hero-phone-camera"/><div className="hero-phone-site"><b>NEXT<span>STAGE</span></b><small>YOUR BUSINESS</small><strong>Dream.<br/>Build.<br/><em>Grow.</em></strong><i>Get Started ↗</i><div className="phone-building-art"/></div></div>
-    <div className="hero-float-card email-float"><span className="float-card-icon">✉</span><span><b>Professional Email</b><small>you@yourbusiness.com</small></span><i>✓</i></div>
-    <div className="hero-float-card google-float"><span className="google-mark">G</span><span><b>Google Business</b><small>✓ Verified · Map listing</small></span></div>
-    <div className="hero-float-card growth-float"><span><b>Your Growth</b><small>More visibility. More opportunity.</small></span><strong>↗</strong><div className="growth-bars"><i/><i/><i/><i/><i/></div></div>
   </div>;
 }
 
@@ -57,16 +58,15 @@ export default function HomePage() {
   return <>
     <SiteHeader/>
     <main>
-      <section className="hero">
+      <section className="hero hero-reference">
         <div className="container hero-grid">
           <div className="hero-copy">
             <Reveal><div className="eyebrow hero-kicker"><i/> YOUR GROWTH PARTNER</div></Reveal>
             <Reveal delay={.08}><h1 className="display" style={{margin:"22px 0 0"}}>Your business<br/>starts <span style={{color:"var(--blue)"}}>here.</span></h1></Reveal>
             <Reveal delay={.16}><p className="body-large">Everything your business needs to get started, established and growing. One partner to bring it all together.</p></Reveal>
             <Reveal delay={.24}><div className="hero-actions"><Link className="button-primary" href="/start">Start Your Business <ArrowUpRight size={16}/></Link><Link className="button-secondary" href="/what-we-do">Explore What We Do <ArrowRight size={15}/></Link></div></Reveal>
-            
           </div>
-          <Reveal delay={.18}><ProductVisual/></Reveal>
+          <ProductVisual/>
         </div>
       </section>
 
