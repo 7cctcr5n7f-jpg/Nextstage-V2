@@ -32,12 +32,21 @@ const steps = [
 ];
 
 function ProductVisual() {
-  return <div className="hero-art hero-scene" aria-label="Real NextStage client websites shown across laptop and mobile screens">
+  return <div className="hero-art hero-scene" aria-label="Live TENROUNDS website displayed on laptop and mobile devices">
     <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
-    <div className="hero-showcase-main"><div className="showcase-browser"><i/><i/><i/><span>tenrounds.co.za</span></div><img src="https://tenrounds.co.za/hero-home.png" alt="TENROUNDS live website photography" fetchPriority="high"/><div className="showcase-site-label"><b>TENROUNDS</b><span>LIVE CLIENT WEBSITE</span></div></div>
-    <div className="hero-showcase-phone"><div className="showcase-phone-top">southafricapadelleague.co.za</div><img src="https://www.southafricapadelleague.co.za/landing/celebrate.png" alt="South African Padel League platform imagery"/></div>
+    <div className="hero-device-laptop">
+      <div className="hero-device-screen">
+        <div className="hero-browser-bar"><span className="browser-dots"><i/><i/><i/></span><span>tenrounds.co.za</span><span className="browser-secure">● LIVE</span></div>
+        <iframe src="https://tenrounds.co.za/" title="Live TENROUNDS website preview" loading="eager" />
+      </div>
+      <div className="hero-laptop-base"/>
+    </div>
+    <div className="hero-device-phone">
+      <div className="hero-phone-camera"/>
+      <iframe src="https://tenrounds.co.za/" title="TENROUNDS mobile website preview" loading="eager" />
+    </div>
     <div className="hero-float-card email-float"><span className="float-card-icon">✉</span><span><b>Professional Email</b><small>you@yourbusiness.com</small></span><i>✓</i></div>
-    <div className="hero-float-card google-float"><span className="google-mark">G</span><span><b>Google Business</b><small>✓ Verified · Map listing</small></span></div>
+    <div className="hero-float-card google-float"><span className="google-mark">G</span><span><b>Google Business</b><small>Verified · Map listing</small></span></div>
     <div className="hero-float-card growth-float"><span><b>Your Growth</b><small>More visibility. More opportunity.</small></span><strong>↗</strong><div className="growth-bars"><i/><i/><i/><i/><i/></div></div>
   </div>;
 }
