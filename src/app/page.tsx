@@ -32,21 +32,23 @@ const steps = [
 ];
 
 function ProductVisual() {
-  return <div className="hero-art hero-scene" aria-label="Live TENROUNDS website displayed on laptop and mobile devices">
+  return <div className="hero-art hero-scene" aria-label="NEXTSTAGE business website displayed across laptop and mobile devices">
     <div className="hero-orbit hero-orbit-one"/><div className="hero-orbit hero-orbit-two"/>
+    <span className="hero-orbit-node node-a"/><span className="hero-orbit-node node-b"/><span className="hero-orbit-node node-c"/>
     <div className="hero-device-laptop">
       <div className="hero-device-screen">
-        <div className="hero-browser-bar"><span className="browser-dots"><i/><i/><i/></span><span>tenrounds.co.za</span><span className="browser-secure">● LIVE</span></div>
-        <iframe src="https://tenrounds.co.za/" title="Live TENROUNDS website preview" loading="eager" />
+        <div className="hero-browser-bar"><span className="browser-dots"><i/><i/><i/></span><span>yourbusiness.co.za</span><span className="browser-secure">● SECURE</span></div>
+        <div className="hero-site-screen">
+          <div className="hero-site-nav"><b>NEXT<span>STAGE</span></b><small>HOME　 ABOUT　 SERVICES　 CONTACT</small><i>GET STARTED ↗</i></div>
+          <div className="hero-site-main"><div><small>YOUR BUSINESS. YOUR NEXT STAGE.</small><strong>Dream.<br/>Build. <em>Grow.</em></strong><p>Your business. Our support.</p><i>Get Started ↗</i></div><div className="hero-site-building"><span/><span/><span/><span/><span/><span/></div></div>
+          <div className="hero-site-bottom"><span>01　LAUNCH FASTER</span><span>02　GROW SMARTER</span><span>03　BUILT AROUND YOU</span></div>
+        </div>
       </div>
       <div className="hero-laptop-base"/>
     </div>
-    <div className="hero-device-phone">
-      <div className="hero-phone-camera"/>
-      <iframe src="https://tenrounds.co.za/" title="TENROUNDS mobile website preview" loading="eager" />
-    </div>
+    <div className="hero-device-phone"><div className="hero-phone-camera"/><div className="hero-phone-site"><b>NEXT<span>STAGE</span></b><small>YOUR BUSINESS</small><strong>Dream.<br/>Build.<br/><em>Grow.</em></strong><i>Get Started ↗</i><div className="phone-building-art"/></div></div>
     <div className="hero-float-card email-float"><span className="float-card-icon">✉</span><span><b>Professional Email</b><small>you@yourbusiness.com</small></span><i>✓</i></div>
-    <div className="hero-float-card google-float"><span className="google-mark">G</span><span><b>Google Business</b><small>Verified · Map listing</small></span></div>
+    <div className="hero-float-card google-float"><span className="google-mark">G</span><span><b>Google Business</b><small>✓ Verified · Map listing</small></span></div>
     <div className="hero-float-card growth-float"><span><b>Your Growth</b><small>More visibility. More opportunity.</small></span><strong>↗</strong><div className="growth-bars"><i/><i/><i/><i/><i/></div></div>
   </div>;
 }
