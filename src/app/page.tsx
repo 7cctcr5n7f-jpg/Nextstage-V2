@@ -31,24 +31,12 @@ const steps = [
 ];
 
 function ProductVisual() {
-  return <div className="hero-art hero-scene" aria-label="A premium business website displayed on a laptop, with connected business tools">
-    <div className="art-glow"/>
-    <div className="device-stage">
-      <div className="laptop">
-        <div className="laptop-screen">
-          <div className="website-preview">
-            <div className="preview-nav"><b>NEXT<span>STAGE</span></b><small>WHAT WE DO　 ABOUT　 CONTACT</small><i>LET'S TALK ↗</i></div>
-            <div className="preview-hero"><div className="preview-kicker">YOUR BUSINESS. YOUR NEXT STAGE.</div><div className="preview-heading">Make room<br/>for <em>what's next.</em></div><div className="preview-copy">A clearer way to build, launch and grow.</div><div className="preview-button">Explore what's possible　↗</div></div>
-            <div className="preview-foot"><span>STRATEGY</span><span>DESIGN</span><span>TECHNOLOGY</span></div>
-          </div>
-        </div>
-        <div className="laptop-base"><span/></div>
-      </div>
-      <div className="phone"><div className="phone-island"/><div className="phone-brand">NEXT<span>STAGE</span></div><div className="phone-kicker">YOUR BUSINESS STARTS HERE</div><div className="phone-heading">Build your<br/><em>next stage.</em></div><div className="phone-lines"><i/><i/><i/></div><div className="phone-cta">Get started ↗</div></div>
-      <div className="tool-float email-float"><div className="tool-icon mail-icon">✉</div><div><b>Business email</b><small>Professional from day one</small></div><span className="tool-check">✓</span></div>
-      <div className="tool-float crm-float"><div className="tool-icon crm-icon">◎</div><div><b>Customer systems</b><small>Everything in sync</small></div><span className="tool-check">✓</span></div>
-      <div className="tool-float google-float"><div className="google-mark">G</div><div><b>Google Business</b><small>Ready to be discovered</small></div></div>
+  return <div className="hero-art hero-scene" aria-label="A connected digital business experience">
+    <div className="hero-visual-glow"/>
+    <div className="hero-visual-frame">
+      <img src="/nextstage-hero.svg" alt="A refined digital workspace with a website experience and connected business tools" />
     </div>
+    <div className="hero-visual-caption"><span className="hero-caption-dot"/><span>ONE PARTNER. EVERY NEXT STEP.</span></div>
   </div>;
 }
 
