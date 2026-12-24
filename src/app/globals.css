@@ -711,3 +711,14 @@ html { scroll-padding-top: 92px; }
 .real-project-stack .real-project-browser{height:260px}
 @media(max-width:900px){.tenrounds-project .real-project-browser{height:350px}.real-project-stack .real-project-browser{height:280px}}
 @media(max-width:560px){.real-project-browser{height:260px}.tenrounds-project .real-project-browser{height:290px}.real-project-stack .real-project-browser{height:250px}}
+
+
+.header-actions{display:flex;align-items:center;gap:22px}.header-currency{display:flex;align-items:center;gap:6px;color:#182236;font-size:12px}.header-currency b{font-size:11px}
+.nav-links a.active{color:var(--blue)}.nav-links a.active::after{right:0}
+@media(max-width:900px){.header-actions{display:none}}
+/* Homepage rhythm: trust bar flows directly into the pinned problem narrative */
+.trust-strip{padding:18px 0;background:#fff;border:0}
+.trust-inner{display:grid;grid-template-columns:1.5fr repeat(3,1fr);align-items:stretch;gap:0;text-transform:none;letter-spacing:0;color:#30394d}
+.trust-inner span{display:flex;align-items:center;justify-content:center;min-height:70px;padding:8px 18px;border-left:1px solid rgba(36,91,219,.16);font-size:11px;text-align:center}
+.trust-inner span:first-child{justify-content:flex-start;border-left:0;font-family:var(--font-manrope);font-size:25px;font-weight:750;letter-spacing:-.05em;color:#17191f}
+@media(max-width:560px){.trust-inner{grid-template-columns:1fr 1fr}.trust-inner span:first-child{font-size:19px}.trust-inner span{min-height:55px;font-size:9px}}
